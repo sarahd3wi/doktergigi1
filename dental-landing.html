@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Senyum Mutiara — Klinik Gigi Premium Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#B8972A;--gold-light:#D4AF5A;--taupe:#9C8E7E;--taupe-mid:#7A6E62;--taupe-dark:#5C5248;--cream:#F8F4EE;--bg:#F2EDE4;--white:#FDFBF8;--dark:#2A2520;--fd:'Cormorant Garamond',serif;--fb:'Jost',sans-serif;}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--white);color:var(--dark);overflow-x:hidden;}
+
+/* === NAV DESKTOP === */
+.dnav{position:fixed;top:0;width:100%;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:18px 48px;background:rgba(253,251,248,.95);backdrop-filter:blur(14px);border-bottom:1px solid rgba(184,151,42,.15);transition:.3s;}
+.dnav.sc{padding:12px 48px;box-shadow:0 2px 24px rgba(0,0,0,.08);}
+.nbo{font-family:var(--fb);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);color:var(--gold);padding:9px 20px;text-decoration:none;transition:.3s;}
+.nbo:hover{background:var(--gold);color:white;}
+.nlogo{text-align:center;}
+.nlogo .mon{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;margin:0 auto 4px;font-family:var(--fd);font-style:italic;font-size:21px;color:var(--gold);}
+.nlogo .nm{font-size:9px;letter-spacing:.28em;text-transform:uppercase;color:var(--taupe-dark);display:block;}
+.nbs{font-family:var(--fb);font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;background:var(--gold);color:white;padding:9px 20px;text-decoration:none;transition:.3s;}
+.nbs:hover{background:var(--taupe-dark);}
+
+/* === NAV MOBILE === */
+.mnav{display:none;position:fixed;top:0;width:100%;z-index:200;background:var(--taupe-mid);padding:14px 20px;align-items:center;justify-content:space-between;}
+.mnav .nl{display:flex;align-items:center;gap:12px;}
+.mnav a{color:white;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none;}
+.hbg{background:none;border:none;cursor:pointer;padding:4px;display:flex;flex-direction:column;gap:5px;}
+.hbg span{display:block;width:22px;height:2px;background:white;}
+
+/* === DRAWER === */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:290;}
+.ov.open{display:block;}
+.drw{position:fixed;top:0;left:0;width:75%;max-width:300px;height:100%;background:var(--taupe-mid);z-index:300;transform:translateX(-100%);transition:.4s ease;padding:60px 28px;}
+.drw.open{transform:translateX(0);}
+.drw a{display:block;color:white;font-size:14px;letter-spacing:.04em;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+.dclose{position:absolute;top:14px;right:14px;background:none;border:none;color:white;font-size:22px;cursor:pointer;}
+
+/* === HERO === */
+.hlogob{background:var(--white);text-align:center;padding:24px 20px 18px;display:none;}
+.hlogob .clog{width:80px;height:80px;border-radius:50%;border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-family:var(--fd);font-style:italic;font-size:28px;color:var(--gold);margin-bottom:8px;}
+.hlogob .cnm{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--dark);font-weight:500;display:block;}
+.himgb{position:relative;height:70vh;min-height:380px;background:linear-gradient(160deg,#3D342C,#5C4838 50%,#3A2E25);overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.hpat{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='60' cy='60' r='55' fill='none' stroke='%23D4AF5A' stroke-width='0.6'/%3E%3Ccircle cx='60' cy='60' r='40' fill='none' stroke='%23D4AF5A' stroke-width='0.6'/%3E%3Ccircle cx='60' cy='60' r='24' fill='none' stroke='%23D4AF5A' stroke-width='0.6'/%3E%3C/svg%3E");background-size:120px 120px;opacity:.18;}
+.htxt{position:relative;z-index:2;text-align:center;padding:0 24px;}
+.htxt h1{font-family:var(--fd);font-size:clamp(44px,9vw,100px);font-weight:300;color:white;line-height:1.08;margin-bottom:12px;animation:fu .9s .2s both;}
+.htxt h1 em{font-style:italic;}
+.htxt .sub{font-family:var(--fd);font-style:italic;font-size:clamp(16px,3vw,26px);color:rgba(255,255,255,.72);font-weight:300;animation:fu .9s .45s both;}
+.hband{background:var(--taupe-mid);padding:36px 24px;text-align:center;}
+.hband p{font-family:var(--fd);font-style:italic;font-size:clamp(18px,4vw,28px);color:white;margin-bottom:20px;font-weight:300;}
+.bbk{display:inline-block;font-family:var(--fb);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border:1.5px solid var(--gold);color:var(--dark);background:white;padding:15px 44px;text-decoration:none;transition:.3s;}
+.bbk:hover{background:var(--gold);color:white;border-color:var(--gold);}
+
+/* === SECTIONS === */
+.intro{padding:70px 24px;background:var(--white);text-align:center;}
+.intro h2{font-family:var(--fd);font-size:clamp(28px,6vw,54px);font-weight:400;color:var(--gold);margin-bottom:20px;line-height:1.2;}
+.div{width:60px;height:1px;background:var(--taupe);margin:0 auto 28px;}
+.intro .lead{font-size:15px;font-weight:600;line-height:1.7;max-width:560px;margin:0 auto 14px;}
+.intro p{font-size:14px;color:#555;line-height:1.8;max-width:560px;margin:0 auto;}
+
+.awards{padding:40px 20px;background:var(--cream);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:center;}
+.aw{display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.7;transition:.3s;}
+.aw:hover{opacity:1;}
+.aw .ring{width:68px;height:68px;border-radius:50%;border:1.5px solid var(--taupe);display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.08em;text-align:center;text-transform:uppercase;color:var(--taupe-dark);padding:6px;font-weight:500;line-height:1.3;}
+.aw .lb{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);}
+
+.why{background:var(--bg);padding:80px 24px;position:relative;overflow:hidden;}
+.why::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='80' cy='80' r='75' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3Ccircle cx='80' cy='80' r='55' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3Ccircle cx='80' cy='80' r='35' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.12;}
+.why .inn{position:relative;z-index:1;max-width:700px;margin:0 auto;text-align:center;}
+.why h2{font-family:var(--fd);font-style:italic;font-size:clamp(32px,7vw,58px);color:var(--gold);margin-bottom:36px;font-weight:400;}
+.wlist{list-style:none;max-width:480px;margin:0 auto 28px;}
+.wlist li{font-size:14px;color:var(--dark);padding:11px 0;font-weight:400;}
+.wlist li+li{border-top:1px solid rgba(184,151,42,.15);}
+.wlist li::before{display:block;content:'•';color:var(--gold);font-size:10px;margin-bottom:4px;}
+.acc{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:600;}
+
+.offers{padding:80px 24px;background:var(--white);}
+.slbl{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600;text-align:center;margin-bottom:6px;}
+.offers h2{font-family:var(--fd);font-size:clamp(22px,5vw,40px);font-weight:400;text-align:center;margin-bottom:36px;letter-spacing:.06em;text-transform:uppercase;}
+.og{display:flex;flex-direction:column;gap:20px;max-width:900px;margin:0 auto;}
+.oc{border:1px solid rgba(184,151,42,.25);background:rgba(248,244,238,.6);padding:32px 28px;text-align:center;}
+.oc h3{font-family:var(--fd);font-size:clamp(20px,4vw,30px);color:var(--gold);font-weight:400;margin-bottom:12px;line-height:1.25;}
+.oc p{font-size:13px;color:#666;line-height:1.7;margin-bottom:10px;}
+.oc .nt{font-size:13px;font-weight:700;color:var(--gold);font-style:italic;}
+
+.ctaband{background:var(--taupe-mid);padding:70px 24px;text-align:center;}
+.ctaband h2{font-family:var(--fd);font-size:clamp(28px,6vw,50px);color:white;font-weight:300;margin-bottom:28px;}
+.cstk{display:flex;flex-direction:column;gap:12px;max-width:420px;margin:0 auto 20px;}
+.cbtn{display:block;font-family:var(--fb);font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);color:white;padding:15px;text-decoration:none;text-align:center;transition:.3s;}
+.cbtn:hover{background:var(--gold);}
+.emrg{font-size:13px;color:var(--gold-light);font-style:italic;font-family:var(--fd);margin-top:12px;}
+
+.feat{background:var(--bg);}
+.fimg{width:100%;height:55vw;max-height:400px;background:linear-gradient(160deg,#e8c0c0,#f5d8d8);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.fimg .per{width:60%;height:85%;background:linear-gradient(180deg,#d4a0a0,#c09090);clip-path:ellipse(45% 50% at 50% 52%);opacity:.45;}
+.flo{position:absolute;bottom:-28px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--cream);border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-style:italic;font-size:19px;color:var(--gold);z-index:2;}
+.fbod{padding:56px 24px 48px;}
+.fbod h3{font-family:var(--fd);font-size:clamp(22px,5vw,38px);color:var(--gold);font-weight:400;line-height:1.3;margin-bottom:16px;}
+.fbod p{font-size:13px;line-height:1.8;color:#555;margin-bottom:14px;}
+.fbod p strong{color:var(--dark);}
+.cklist{list-style:none;margin-bottom:26px;}
+.cklist li{font-size:13px;color:var(--dark);padding:6px 0;display:flex;align-items:flex-start;gap:10px;}
+.cklist li::before{content:'✓';color:var(--gold);font-weight:700;flex-shrink:0;}
+.bod{display:inline-block;font-family:var(--fb);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;border:1.5px solid var(--dark);color:var(--dark);padding:13px 28px;text-decoration:none;transition:.3s;}
+.bod:hover{background:var(--dark);color:white;}
+
+.team{background:var(--white);padding:80px 24px;text-align:center;}
+.team h2{font-family:var(--fd);font-style:italic;font-size:clamp(28px,6vw,52px);color:var(--gold);font-weight:400;margin-bottom:48px;}
+.docs{display:flex;flex-direction:column;gap:36px;max-width:420px;margin:0 auto 32px;align-items:center;}
+.dc{text-align:center;}
+.dav{width:150px;height:150px;border-radius:50%;border:1.5px solid var(--gold);margin:0 auto 14px;background:var(--cream);display:flex;align-items:center;justify-content:center;font-size:44px;overflow:hidden;}
+.drl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:5px;font-weight:600;}
+.dn{font-family:var(--fd);font-size:22px;color:var(--dark);font-weight:400;margin-bottom:4px;}
+.dg{font-size:12px;color:var(--taupe);}
+.dg span{color:var(--gold);}
+
+.services{background:var(--bg);padding:80px 24px;position:relative;overflow:hidden;}
+.services::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='80' cy='80' r='75' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3Ccircle cx='80' cy='80' r='55' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.1;}
+.services .in{position:relative;z-index:1;}
+.services h2{font-family:var(--fd);font-size:clamp(28px,6vw,52px);color:white;font-weight:300;text-align:center;margin-bottom:36px;}
+.sslide{display:none;position:relative;height:260px;overflow:hidden;}
+.sslide.active{display:block;}
+.sslide .sov{position:absolute;inset:0;background:rgba(0,0,0,.42);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.sslide h3{font-family:var(--fb);font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:white;font-weight:600;text-align:center;}
+.sslide .sch{color:var(--gold);font-size:20px;margin-top:10px;}
+.sdots{display:flex;gap:8px;justify-content:center;margin-top:18px;}
+.sdot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);border:none;cursor:pointer;padding:0;transition:.3s;}
+.sdot.active{background:white;}
+.sgrid{display:none;grid-template-columns:repeat(3,1fr);gap:10px;max-width:900px;margin:0 auto;}
+.stile{position:relative;height:200px;overflow:hidden;cursor:pointer;}
+.stile .sbg{position:absolute;inset:0;transition:.4s;}
+.stile:hover .sbg{transform:scale(1.04);}
+.stile .sov2{position:absolute;inset:0;background:rgba(0,0,0,.4);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.3s;}
+.stile:hover .sov2{background:rgba(0,0,0,.25);}
+.stile h3{font-family:var(--fb);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:white;font-weight:600;text-align:center;margin-bottom:8px;}
+.stile .sch2{color:var(--gold);font-size:14px;}
+
+.about{background:var(--white);padding:70px 24px;text-align:center;}
+.alog{width:70px;height:70px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-style:italic;font-size:22px;color:var(--gold);margin:0 auto 20px;}
+.about h2{font-family:var(--fd);font-style:italic;font-size:clamp(26px,5.5vw,48px);color:var(--gold);font-weight:400;margin-bottom:20px;line-height:1.2;}
+.about p{font-size:14px;color:#555;line-height:1.8;max-width:540px;margin:0 auto 12px;}
+.about p a{color:var(--gold);text-decoration:none;}
+.about p a:hover{text-decoration:underline;}
+
+.galwrap{position:relative;}
+.galgrid{display:grid;grid-template-columns:1fr 1fr;}
+.gcell{min-height:150px;}
+.galcirc{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:180px;height:180px;border-radius:50%;background:rgba(184,151,42,.84);display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:5;}
+.galcirc p{font-family:var(--fd);font-size:16px;color:white;font-weight:300;line-height:1.4;}
+
+.revs{background:var(--white);padding:80px 24px;text-align:center;}
+.revs h2{font-family:var(--fd);font-style:italic;font-size:clamp(26px,5.5vw,50px);color:var(--gold);font-weight:400;margin-bottom:32px;}
+.gbdg{display:inline-flex;flex-direction:column;align-items:center;border:1px solid #e0e0e0;border-radius:4px;padding:16px 24px;margin-bottom:32px;box-shadow:0 2px 12px rgba(0,0,0,.06);}
+.glt{font-size:16px;font-weight:700;display:flex;align-items:center;gap:2px;margin-bottom:6px;}
+.gb{color:#4285F4;}.grr{color:#EA4335;}.gy{color:#FBBC05;}.ggr{color:#34A853;}
+.gsc{font-size:28px;font-weight:700;color:var(--dark);}
+.sts{color:#F5A623;font-size:18px;letter-spacing:2px;}
+.gcnt{font-size:11px;color:#666;border-bottom:1px solid #ccc;}
+.rvcds{display:flex;flex-direction:column;gap:16px;max-width:500px;margin:0 auto;}
+.rvcd{border:1px solid #eee;padding:20px;text-align:left;}
+.rvhd{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.rvav{width:36px;height:36px;border-radius:50%;color:white;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.rvnm{font-size:14px;font-weight:600;}
+.rvdt{font-size:11px;color:#888;margin-top:2px;}
+.rvg{color:#4285F4;font-size:18px;font-weight:700;margin-left:auto;}
+.rvcd p{font-size:13px;color:#555;line-height:1.6;}
+
+.enq{background:var(--cream);padding:80px 24px;}
+.enq h2{font-family:var(--fd);font-style:italic;font-size:clamp(28px,6vw,50px);color:var(--gold);text-align:center;margin-bottom:32px;font-weight:400;}
+.fwrap{background:white;max-width:500px;margin:0 auto;padding:36px 24px;box-shadow:0 4px 24px rgba(0,0,0,.06);}
+.fg{margin-bottom:18px;}
+.fg label{display:block;font-size:12px;font-weight:500;margin-bottom:6px;letter-spacing:.04em;}
+.fg .req{color:#e53935;}
+.fg input,.fg select,.fg textarea{width:100%;border:1px solid #ddd;padding:11px 14px;font-family:var(--fb);font-size:13px;color:var(--dark);outline:none;transition:.2s;background:white;-webkit-appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);}
+.fg textarea{height:80px;resize:vertical;}
+.fchk{display:flex;align-items:flex-start;gap:10px;margin-bottom:20px;}
+.fchk input{width:16px;height:16px;flex-shrink:0;margin-top:2px;accent-color:var(--gold);}
+.fchk label{font-size:12px;color:#555;line-height:1.5;}
+.bsub{width:100%;font-family:var(--fb);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;background:var(--gold);color:white;border:none;padding:15px;cursor:pointer;transition:.3s;}
+.bsub:hover{background:var(--taupe-dark);}
+
+footer{background:var(--taupe-dark);color:white;padding:70px 24px 32px;position:relative;overflow:hidden;}
+footer::before{content:'';position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg width='160' height='160' viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='80' cy='80' r='75' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3Ccircle cx='80' cy='80' r='55' fill='none' stroke='%23B8972A' stroke-width='0.5'/%3E%3C/svg%3E");background-size:160px 160px;opacity:.08;}
+.fi2{position:relative;z-index:1;}
+.fft{text-align:center;margin-bottom:40px;}
+.fft h3{font-family:var(--fd);font-style:italic;font-size:26px;color:var(--gold);margin-bottom:20px;font-weight:400;}
+.prs{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;max-width:320px;margin:0 auto;}
+.prl{font-size:14px;font-weight:700;color:white;font-family:Georgia,serif;text-align:center;opacity:.8;}
+.fdiv{width:100%;height:1px;background:rgba(255,255,255,.12);margin:32px 0;}
+.fcols{display:grid;grid-template-columns:1fr;gap:28px;}
+.fcol h4{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600;}
+.fcol p,.fcol a{font-size:13px;color:rgba(255,255,255,.72);line-height:1.9;text-decoration:none;display:block;}
+.fcol a:hover{color:var(--gold);}
+.hr{display:flex;justify-content:space-between;}
+.hr span{font-size:13px;color:rgba(255,255,255,.72);}
+.fbtns{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
+.fbtn{display:block;font-family:var(--fb);font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);color:white;padding:12px;text-align:center;text-decoration:none;transition:.3s;}
+.fbtn:hover{background:var(--gold);}
+.socs{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap;}
+.soc{width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;text-decoration:none;transition:.3s;}
+.soc:hover{border-color:var(--gold);color:var(--gold);}
+.fbot{text-align:center;margin-top:36px;font-size:11px;color:rgba(255,255,255,.38);padding-top:20px;border-top:1px solid rgba(255,255,255,.1);line-height:1.8;}
+
+.flt{position:fixed;bottom:20px;right:16px;z-index:150;}
+.flt a{display:flex;align-items:center;gap:10px;background:var(--taupe-mid);color:white;font-family:var(--fb);font-size:11px;letter-spacing:.1em;text-decoration:none;padding:11px 16px;border-radius:40px;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:.3s;}
+.flt a:hover{background:var(--gold);}
+.fic{width:34px;height:34px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+
+@keyframes fu{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:767px){
+  .dnav{display:none;}
+  .mnav{display:flex;}
+  body{padding-top:52px;}
+  .hlogob{display:block;}
+  .himgb{height:58vw;min-height:280px;}
+  .sgrid{display:none!important;}
+}
+@media(min-width:768px){
+  .dnav{display:flex!important;}
+  .mnav{display:none!important;}
+  .hlogob{display:none;}
+  .himgb{height:80vh;min-height:500px;}
+  .intro,.why,.offers,.ctaband,.team,.services,.about,.revs,.enq{padding-left:48px;padding-right:48px;padding-top:100px;padding-bottom:100px;}
+  .why .inn{display:grid;grid-template-columns:1fr 1fr;text-align:left;gap:0 60px;}
+  .why h2,.acc{grid-column:1/3;text-align:center;}
+  .og{flex-direction:row;flex-wrap:wrap;justify-content:center;}
+  .oc{flex:1;min-width:230px;}
+  .cstk{flex-direction:row;flex-wrap:wrap;justify-content:center;max-width:700px;}
+  .cbtn{flex:1;min-width:150px;}
+  .feat{display:grid;grid-template-columns:1fr 1fr;}
+  .fimg{height:auto;min-height:520px;max-height:none;}
+  .flo{bottom:auto;top:50%;left:100%;transform:translate(-50%,-50%);}
+  .fbod{padding:80px 60px 80px 48px;}
+  .docs{flex-direction:row;max-width:860px;justify-content:center;}
+  .dc{flex:1;max-width:220px;}
+  .sslide{display:none!important;}
+  .sdots{display:none!important;}
+  .sgrid{display:grid!important;}
+  .galcirc{width:240px;height:240px;}
+  .galcirc p{font-size:20px;}
+  .rvcds{flex-direction:row;max-width:900px;}
+  .fwrap{max-width:620px;padding:48px 40px;}
+  footer{padding:90px 48px 40px;}
+  .fcols{grid-template-columns:1fr 1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav class="dnav" id="dNav">
+  <a href="tel:02155558888" class="nbo">📞 021 5555 8888</a>
+  <div class="nlogo">
+    <div class="mon">Sm</div>
+    <span class="nm">Senyum Mutiara</span>
+  </div>
+  <a href="#book" class="nbs">Booking Online</a>
+</nav>
+
+<nav class="mnav">
+  <div class="nl">
+    <span style="color:white;font-size:18px;">📞</span>
+    <a href="#book">Book Now</a>
+  </div>
+  <button class="hbg" onclick="openDrw()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="ov" id="ov" onclick="closeDrw()"></div>
+<div class="drw" id="drw">
+  <button class="dclose" onclick="closeDrw()">✕</button>
+  <a href="#">Beranda</a>
+  <a href="#">Perawatan Gigi ▾</a>
+  <a href="#">Perawatan Kulit ▾</a>
+  <a href="#">Dokter Spesialis</a>
+  <a href="#">Galeri Senyum</a>
+  <a href="#">Tentang Kami ▾</a>
+  <a href="#">Biaya &amp; Cicilan ▾</a>
+  <a href="#book">Kontak</a>
+</div>
+
+<div class="hlogob">
+  <div class="clog">Sm</div>
+  <span class="cnm">Senyum Mutiara</span>
+</div>
+
+<div class="himgb">
+  <div class="hpat"></div>
+  <div class="htxt">
+    <h1>Transformasi<br><em>Senyum</em><br>Anda</h1>
+    <p class="sub">selama lebih dari 15 tahun</p>
+  </div>
+</div>
+
+<div class="hband">
+  <p>Konsultasi awal gratis untuk Anda</p>
+  <a href="#book" class="bbk">Book Now</a>
+</div>
+
+<section class="intro reveal">
+  <h2>Dokter Gigi Terpercaya<br>di Jakarta Selatan</h2>
+  <div class="div"></div>
+  <p class="lead">Jika Anda mencari klinik gigi privat berkualitas tinggi namun terjangkau di Jakarta, kami siap membantu dengan keahlian terbaik.</p>
+  <p>Kami bangga memiliki tim dokter spesialis berpengalaman dengan teknologi mutakhir dan telah mendapatkan lebih dari 1000+ ulasan bintang 5 di Google.</p>
+</section>
+
+<div class="awards reveal">
+  <div class="aw"><div class="ring">Clinical<br>Dentistry<br>2023</div><span class="lb">Finalist</span></div>
+  <div class="aw"><div class="ring">The<br>Dentistry<br>Awards</div><span class="lb">Finalist</span></div>
+  <div class="aw"><div class="ring">Private<br>Dentistry<br>Awards</div><span class="lb">Finalist</span></div>
+  <div class="aw"><div class="ring">Best<br>Dental<br>Clinic</div><span class="lb">Winner</span></div>
+  <div class="aw"><div class="ring">Top<br>Cosmetic<br>2024</div><span class="lb">Finalist</span></div>
+</div>
+
+<section class="why reveal">
+  <div class="inn">
+    <h2>Mengapa Memilih Kami</h2>
+    <ul class="wlist">
+      <li>Lebih dari 1000 ulasan bintang 5 di Google</li>
+      <li>Berpengalaman selama lebih dari 15 tahun</li>
+      <li>Tim dokter berkualifikasi tinggi</li>
+      <li>Teknologi peralatan terkini</li>
+      <li>Cicilan 0% tersedia</li>
+      <li>Lingkungan ramah keluarga</li>
+      <li>Buka setiap Sabtu</li>
+    </ul>
+    <p class="acc">Menerima Pasien Baru</p>
+  </div>
+</section>
+
+<section class="offers reveal">
+  <p class="slbl">Promo Spesial</p>
+  <h2>Special Offers</h2>
+  <div class="og">
+    <div class="oc">
+      <h3>Hemat Rp 8 Juta<br>pada Implan Gigi Single</h3>
+      <p>Implan gigi berkualitas tinggi yang kuat, tahan lama, dan tampak alami. Harga mulai Rp 750.000 per bulan.</p>
+      <p class="nt">Kunjungi halaman cicilan untuk detail lebih lanjut (implan pertama saja).</p>
+    </div>
+    <div class="oc">
+      <h3>Hemat Rp 12 Juta<br>pada Invisalign</h3>
+      <p>Cicilan tersedia — Invisalign FULL mulai Rp 1.200.000 per bulan.</p>
+      <p class="nt">Kunjungi halaman cicilan untuk detail lebih lanjut.</p>
+    </div>
+    <div class="oc">
+      <h3>Diskon 10% untuk<br>4 Gigi atau Lebih</h3>
+      <p>Hemat Rp 500.000 untuk pemutihan gigi. Penawaran khusus perawatan komposit. Cicilan mulai Rp 400.000/bulan.</p>
+      <p class="nt">Kunjungi halaman cicilan untuk detail.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ctaband reveal">
+  <h2>Kami Siap Melayani Anda</h2>
+  <div class="cstk">
+    <a href="tel:02155558888" class="cbtn">📞 021 5555 8888</a>
+    <a href="#" class="cbtn">WhatsApp</a>
+    <a href="#book" class="cbtn">Kirim Pertanyaan</a>
+    <a href="#book" class="cbtn">Booking Online</a>
+  </div>
+  <p class="emrg">Penanganan Darurat Gigi — dalam 24 Jam &bull; Buka setiap Sabtu.</p>
+</section>
+
+<section class="feat reveal">
+  <div class="fimg">
+    <div class="per"></div>
+    <div class="flo">Sm</div>
+  </div>
+  <div class="fbod">
+    <h3>JetPeel&#8482; Telah Hadir!<br>Kulit Lebih Bercahaya, Hidrasi Mendalam!</h3>
+    <p>Temukan JetPeel&#8482; — facial hidrasi oksigen terbaik. Perawatan bebas jarum menggunakan oksigen bertekanan untuk menghidrasi kulit secara mendalam, menghaluskan garis halus, dan meningkatkan glow. <strong>Harga mulai dari Rp 2.950.000 per sesi!</strong></p>
+    <ul class="cklist">
+      <li>Hidrasi oksigen — tanpa jarum, tanpa sakit</li>
+      <li>Hidrasi mendalam untuk kulit kenyal dan elastis</li>
+      <li>Membersihkan pori dan menghaluskan tekstur kulit</li>
+      <li>Melembutkan garis halus dan menyeratakan warna kulit</li>
+      <li>Aman untuk semua jenis kulit</li>
+    </ul>
+    <a href="#" class="bod">Pelajari Lebih Lanjut</a>
+  </div>
+</section>
+
+<section class="team reveal">
+  <h2>Kenali Dokter Utama Kami</h2>
+  <div class="docs">
+    <div class="dc"><div class="dav">👨‍⚕️</div><p class="drl">Implantologi Utama</p><h3 class="dn">drg. Budi Santoso</h3><p class="dg">SIP: <span>1234567</span></p></div>
+    <div class="dc"><div class="dav">👩‍⚕️</div><p class="drl">Implantologi &amp; Kosmetik</p><h3 class="dn">drg. Sari Dewi</h3><p class="dg">SIP: <span>7654321</span></p></div>
+    <div class="dc"><div class="dav">👩‍⚕️</div><p class="drl">Implantologi &amp; Kosmetik</p><h3 class="dn">drg. Reni Putri</h3><p class="dg">SIP: <span>9876543</span></p></div>
+  </div>
+  <a href="#" class="bod">Kenali Tim Kami</a>
+</section>
+
+<section class="services reveal">
+  <div class="in">
+    <h2>Bagaimana Kami Dapat Membantu Anda</h2>
+    <div id="sslider">
+      <div class="sslide active" style="background:linear-gradient(160deg,#3A3028,#4A3C30);"><div class="sov"><h3>Kedokteran Gigi Umum</h3><div class="sch">⌄</div></div></div>
+      <div class="sslide" style="background:linear-gradient(160deg,#3D3530,#524840);"><div class="sov"><h3>Kedokteran Gigi Kosmetik</h3><div class="sch">⌄</div></div></div>
+      <div class="sslide" style="background:linear-gradient(160deg,#3A3830,#504A38);"><div class="sov"><h3>Pelurusan Gigi</h3><div class="sch">⌄</div></div></div>
+      <div class="sslide" style="background:linear-gradient(160deg,#382E28,#4A3C32);"><div class="sov"><h3>Implan Gigi</h3><div class="sch">⌄</div></div></div>
+      <div class="sslide" style="background:linear-gradient(160deg,#3C3430,#524848);"><div class="sov"><h3>Darurat Gigi</h3><div class="sch">⌄</div></div></div>
+      <div class="sslide" style="background:linear-gradient(160deg,#403A34,#584E44);"><div class="sov"><h3>Estetika Wajah</h3><div class="sch">⌄</div></div></div>
+      <div class="sdots">
+        <button class="sdot active" onclick="gs(0)"></button><button class="sdot" onclick="gs(1)"></button><button class="sdot" onclick="gs(2)"></button><button class="sdot" onclick="gs(3)"></button><button class="sdot" onclick="gs(4)"></button><button class="sdot" onclick="gs(5)"></button>
+      </div>
+    </div>
+    <div class="sgrid">
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#3A3028,#4A3C30);"></div><div class="sov2"><h3>Kedokteran Gigi Umum</h3><span class="sch2">⌄</span></div></div>
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#3D3530,#524840);"></div><div class="sov2"><h3>Kedokteran Gigi Kosmetik</h3><span class="sch2">⌄</span></div></div>
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#3A3830,#504A38);"></div><div class="sov2"><h3>Pelurusan Gigi</h3><span class="sch2">⌄</span></div></div>
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#382E28,#4A3C32);"></div><div class="sov2"><h3>Implan Gigi</h3><span class="sch2">⌄</span></div></div>
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#3C3430,#524848);"></div><div class="sov2"><h3>Darurat Gigi</h3><span class="sch2">⌄</span></div></div>
+      <div class="stile"><div class="sbg" style="background:linear-gradient(160deg,#403A34,#584E44);"></div><div class="sov2"><h3>Estetika Wajah</h3><span class="sch2">⌄</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="about reveal">
+  <div class="alog">Sm</div>
+  <h2>Keunggulan Gigi dengan<br>Sentuhan Personal</h2>
+  <p>Kami selalu berupaya memberikan kualitas perawatan gigi terbaik dengan layanan prima pada harga yang terjangkau. Setiap pasien adalah unik dan kami percaya dalam mengutamakan individu dalam semua yang kami lakukan.</p>
+  <p>Klinik kami dilengkapi dengan teknologi mutakhir dan menawarkan layanan mulai dari <a href="#">kedokteran gigi umum</a>, <a href="#">kedokteran gigi kosmetik</a>, <a href="#">perawatan gigi spesialis</a>, hingga <a href="#">estetika wajah</a>.</p>
+</section>
+
+<div class="galwrap reveal">
+  <div class="galgrid">
+    <div class="gcell" style="background:linear-gradient(160deg,#3D342C,#5C4A38);min-height:160px;"></div>
+    <div class="gcell" style="background:linear-gradient(160deg,#484038,#5A5048);min-height:160px;"></div>
+    <div class="gcell" style="background:linear-gradient(160deg,#3A3028,#4A3C30);min-height:160px;"></div>
+    <div class="gcell" style="background:linear-gradient(160deg,#504540,#5C5248);min-height:160px;"></div>
+  </div>
+  <div class="galcirc"><p>Lihatlah interior klinik gigi privat kami yang modern</p></div>
+</div>
+
+<section class="revs reveal">
+  <h2>Kepuasan Pasien adalah<br>Prioritas Kami</h2>
+  <div class="gbdg">
+    <div class="glt"><span class="gb">G</span><span class="grr">o</span><span class="gy">o</span><span class="gb">g</span><span class="ggr">l</span><span class="grr">e</span></div>
+    <div style="display:flex;align-items:center;gap:8px;"><span class="gsc">4.9</span><span class="sts">&#9733;&#9733;&#9733;&#9733;&#9733;</span></div>
+    <span class="gcnt">Berdasarkan 1.200 ulasan</span>
+  </div>
+  <div class="rvcds">
+    <div class="rvcd">
+      <div class="rvhd"><div class="rvav" style="background:#5C6BC0;">A</div><div><div class="rvnm">Aulia Rahman</div><div class="rvdt">Apr 2026</div></div><span class="rvg">G</span></div>
+      <div class="sts" style="font-size:13px;margin-bottom:8px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>Pengalaman yang luar biasa! Tim dokter sangat profesional dan ramah. Kliniknya bersih dan modern. Sangat direkomendasikan!</p>
+    </div>
+    <div class="rvcd">
+      <div class="rvhd"><div class="rvav" style="background:#43A047;">B</div><div><div class="rvnm">Bagas Pratama</div><div class="rvdt">Mar 2026</div></div><span class="rvg">G</span></div>
+      <div class="sts" style="font-size:13px;margin-bottom:8px;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p>Pelayanan sangat memuaskan. Dokternya berpengalaman dan penjelasannya jelas. Proses perawatan tidak terasa sakit sama sekali.</p>
+    </div>
+  </div>
+</section>
+
+<section class="enq" id="book">
+  <h2>Kirim Pertanyaan</h2>
+  <div class="fwrap reveal">
+    <div class="fg"><label>Nama Depan <span class="req">*</span></label><input type="text"></div>
+    <div class="fg"><label>Nama Belakang <span class="req">*</span></label><input type="text"></div>
+    <div class="fg"><label>Alamat Email <span class="req">*</span></label><input type="email"></div>
+    <div class="fg"><label>Nomor Handphone <span class="req">*</span></label><input type="tel"></div>
+    <div class="fg"><label>Perawatan <span class="req">*</span></label><select><option>-- Pilih --</option><option>Kedokteran Gigi Umum</option><option>Implan Gigi</option><option>Invisalign</option><option>Pemutihan Gigi</option><option>Kedokteran Gigi Kosmetik</option><option>Estetika Wajah</option><option>Darurat Gigi</option></select></div>
+    <div class="fg"><label>Dari mana Anda mengetahui kami?</label><select><option>-- Pilih --</option><option>Google</option><option>Instagram</option><option>Referensi Teman</option><option>Facebook</option><option>TikTok</option></select></div>
+    <div class="fg"><label>Pesan</label><textarea placeholder="Tuliskan pertanyaan atau kebutuhan Anda..."></textarea></div>
+    <div class="fchk"><input type="checkbox" id="c1"><label for="c1">Saya menyetujui Senyum Mutiara menggunakan data pribadi saya untuk memberikan informasi tentang perawatan gigi.</label></div>
+    <button class="bsub">Kirim</button>
+  </div>
+</section>
+
+<footer>
+  <div class="fi2">
+    <div class="fft">
+      <h3>Proudly featured in</h3>
+      <div class="prs">
+        <div class="prl">Women's Health</div>
+        <div class="prl">Men's Health</div>
+        <div class="prl" style="font-size:11px;letter-spacing:.1em;">COSMOPOLITAN</div>
+        <div class="prl" style="font-style:italic;">marie claire</div>
+      </div>
+    </div>
+    <div class="fdiv"></div>
+    <div class="fcols">
+      <div class="fcol">
+        <h4>Jam Operasional</h4>
+        <div class="hr"><span>Senin</span><span>08:00–20:00</span></div>
+        <div class="hr"><span>Selasa</span><span>08:00–18:00</span></div>
+        <div class="hr"><span>Rabu</span><span>08:00–20:00</span></div>
+        <div class="hr"><span>Kamis</span><span>08:00–20:00</span></div>
+        <div class="hr"><span>Jumat</span><span>08:00–14:00</span></div>
+        <div class="hr"><span>Sabtu</span><span>09:00–14:00</span></div>
+        <p style="margin-top:8px;font-size:11px;opacity:.5;">(Buka setiap Sabtu)</p>
+      </div>
+      <div class="fcol">
+        <h4>Lokasi Kami</h4>
+        <p>&#128205; Jl. Sudirman No. 45,<br>Kebayoran Baru, Jakarta Selatan 12190</p>
+        <div class="fbtns">
+          <a href="tel:02155558888" class="fbtn">021 5555 8888</a>
+          <a href="mailto:hello@senyummutiara.co.id" class="fbtn">Email</a>
+          <a href="#" class="fbtn">WhatsApp</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Site Map</h4>
+        <a href="#">Beranda</a>
+        <a href="#">Kedokteran Gigi Umum</a>
+        <a href="#">Kedokteran Gigi Kosmetik</a>
+        <a href="#">Pelurusan Gigi</a>
+        <a href="#">Implan Gigi</a>
+        <a href="#">Dokter Spesialis</a>
+        <a href="#">Biaya &amp; Cicilan</a>
+        <a href="#book">Kontak</a>
+      </div>
+    </div>
+    <div class="socs">
+      <a href="#" class="soc">ig</a>
+      <a href="#" class="soc">fb</a>
+      <a href="#" class="soc">tt</a>
+      <a href="#" class="soc">tw</a>
+      <a href="#" class="soc">in</a>
+    </div>
+    <div class="fbot">
+      &copy; 2026 Senyum Mutiara. Hak cipta dilindungi.<br>
+      Kebijakan Privasi &nbsp;|&nbsp; Kebijakan Cookie &nbsp;|&nbsp; Syarat &amp; Ketentuan
+    </div>
+  </div>
+</footer>
+
+<div class="flt">
+  <a href="#book"><div class="fic">&#128172;</div><span>Buat Pertanyaan...</span></a>
+</div>
+
+<script>
+const dNav=document.getElementById('dNav');
+window.addEventListener('scroll',function(){dNav&&dNav.classList.toggle('sc',scrollY>60);});
+function openDrw(){document.getElementById('drw').classList.add('open');document.getElementById('ov').classList.add('open');}
+function closeDrw(){document.getElementById('drw').classList.remove('open');document.getElementById('ov').classList.remove('open');}
+var cur=0;
+var sls=document.querySelectorAll('.sslide');
+var sdt=document.querySelectorAll('.sdot');
+function gs(n){sls[cur].classList.remove('active');sdt[cur].classList.remove('active');cur=n;sls[cur].classList.add('active');sdt[cur].classList.add('active');}
+setInterval(function(){gs((cur+1)%6);},3500);
+var revEls=document.querySelectorAll('.reveal');
+var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1});
+revEls.forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
